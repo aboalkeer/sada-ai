@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صدى | SADA AI · بوابة الربط (نموذج تجريبي)</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="صدى | SADA AI: شكوى واحدة، لين تنحل. نموذج توضيحي لتحويل الشكاوى بين منصات الباقات وشركات الاتصالات.">
+<meta property="og:title" content="صدى | SADA AI · ديمو">
+<meta property="og:description" content="شكوى واحدة، لين تنحل. نموذج توضيحي تفاعلي.">
+<meta name="theme-color" content="#0B2B23">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B2B23; --mint:#3DDC84; --brand:#04FF89; --teal:#0B6B62; --bg:#F4F6FA; --line:#E3E7F1; --line2:#EEF1F7;
+  --muted:#5F6587; --soft:#F3FBF6; --red:#D93D45; --warn:#B26A00; --blue:#2F6FE4;
+  --side:264px; --pvw:380px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Tajawal,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+.en{font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+.num{font-variant-numeric:tabular-nums}
+svg{flex-shrink:0}
+
+/* ---------- shell ---------- */
+.app{display:flex;min-height:100vh;min-height:100dvh}
+.side{flex:0 0 var(--side);background:var(--ink);color:#E6F3EC;padding:26px 18px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;z-index:5}
+.main{flex:1 1 auto;min-width:0;padding:28px 32px 110px;display:flex;flex-direction:column;gap:22px}
+.pv{flex:0 0 var(--pvw);background:#fff;border-inline-start:1px solid var(--line);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;z-index:6}
+.app:not(.pv-on) .pv{display:none}
+.pv-scrim{display:none}
+
+/* sidebar */
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:58px;height:33px}
+.brand b{display:block;font-size:20px;font-weight:800;color:#fff;letter-spacing:3px;font-family:-apple-system,"SF Pro Display",Arial,sans-serif}
+.brand b em{font-style:normal;color:var(--brand);font-weight:300}
+.brand small{font-size:13px;color:#9CC0B1}
+.org{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;color:#fff}
+.org .av2{display:flex}
+.org .av2 span{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid var(--ink)}
+.org .av2 span:first-child{background:#5B3FD6}
+.org .av2 span:last-child{background:var(--blue);margin-inline-start:-8px}
+.org-txt{flex:1;min-width:0}
+.org-txt b{display:block;font-size:13.5px;white-space:nowrap}
+.org-txt small{font-size:12px;color:#9CC0B1}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#C6E2D6;font-size:15px;text-align:right;min-height:46px;position:relative}
+.nav button:hover{background:rgba(255,255,255,.06)}
+.nav button.on{background:var(--mint);color:var(--ink);font-weight:700}
+.nav .dot{position:absolute;inset-inline-end:12px;width:9px;height:9px;border-radius:50%;background:#FF5C6C;display:none;box-shadow:0 0 0 0 rgba(255,92,108,.6);animation:pulse 1.6s infinite}
+.nav .dot.show{display:block}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,92,108,0)}100%{box-shadow:0 0 0 0 rgba(255,92,108,0)}}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.tour-open{display:flex;align-items:center;gap:10px;border:1px dashed rgba(61,220,132,.5);color:#CDEFDC;border-radius:12px;padding:11px 14px;font-size:14px;text-align:right}
+.tour-open:hover{background:rgba(61,220,132,.08)}
+.note{background:rgba(61,220,132,.12);border-radius:14px;padding:14px;font-size:13px;line-height:1.7;color:#CDEFDC}
+
+/* page header */
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.hd h1{font-size:28px;font-weight:800}
+.hd p{margin-top:6px;font-size:15px;color:var(--muted)}
+.hd-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
+.chip.live{color:var(--teal);background:#DDF3EF}
+.chip.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.btn{border:1px solid #DDE1F0;background:#fff;border-radius:12px;padding:10px 16px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;min-height:42px;transition:.15s}
+.btn:hover{border-color:#C9D0DE}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.mint{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.btn.pv-t.on{background:var(--soft);border-color:var(--mint)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%;justify-content:center;padding:13px;font-size:15px}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.card h2{font-size:18px;font-weight:800}
+.card .sub{margin-top:6px;font-size:14px;color:var(--muted)}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.kpi .l{font-size:14px;color:var(--muted)}
+.kpi .v{font-size:28px;font-weight:800;margin-top:8px;white-space:nowrap}
+.kpi .v small{font-size:15px;font-weight:700}
+.kpi .s{font-size:13px;color:var(--muted);margin-top:6px}
+.kpi .s.up{color:var(--teal)}
+.kpi.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+.kpi.dk .l{color:#B4CFC3}.kpi.dk .v{color:var(--mint)}.kpi.dk .v small{color:#fff}.kpi.dk .s{color:var(--mint)}
+.bar{height:8px;background:var(--line2);border-radius:99px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mint);border-radius:99px;transition:width .5s,background .4s}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.row>*{flex:1 1 340px}
+.flash{animation:flash 1.4s ease 2}
+@keyframes flash{0%{background:#DFF8EA}100%{background:transparent}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* chart + dist */
+.chart{display:flex;align-items:flex-end;gap:12px;height:200px;margin-top:18px;border-bottom:1px solid var(--line2);padding-top:22px}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.chart .c i{display:block;width:100%;background:#D3EDE0;border-radius:8px 8px 0 0;transition:height .5s}
+.chart .c.now i{background:var(--mint)}
+.chart .c b{font-size:12px}
+.chart-x{display:flex;gap:12px;margin-top:8px}
+.chart-x span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.dist{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:18px 0 14px}
+.dist i{display:block;height:100%}
+.leg{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:6px 0}
+.leg span:first-child::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-inline-end:8px}
+.hint{margin-top:14px;font-size:13px;color:var(--muted);background:var(--bg);border-radius:12px;padding:10px 12px;line-height:1.7}
+.hint b{color:var(--ink)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{color:var(--muted);font-weight:500;text-align:right;padding:10px 8px}
+td{padding:13px 8px;border-top:1px solid var(--line2)}
+td.en{white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:#FAFBFD}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;display:inline-block}
+.st.ok{color:var(--teal);background:#DDF3EF}
+.st.wip{color:#1F57C3;background:#E6EEFC}
+.st.new{color:#B3261E;background:#FCE8E8}
+.st.wait{color:#8A5300;background:#FDF0D5}
+.st.pend{color:var(--muted);background:var(--bg)}
+.st.sada{color:var(--brand);background:var(--ink)}
+.link{color:var(--teal);font-weight:700;font-size:14px;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+
+/* segmented tabs */
+.seg{display:flex;gap:6px;background:#E9ECF3;border-radius:12px;padding:4px;width:max-content;max-width:100%}
+.seg button{border-radius:9px;padding:8px 16px;font-size:14px;font-weight:700;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+
+/* list items (cases / tickets) */
+.cl{display:flex;align-items:center;gap:12px;border:2px solid var(--line2);background:#fff;border-radius:14px;padding:12px 14px;width:100%;text-align:right;transition:.15s}
+.cl:hover{border-color:#D7DCEA}
+.cl.on{border-color:var(--mint);background:var(--soft)}
+.cl.hl{border-color:var(--mint);box-shadow:0 0 0 4px rgba(61,220,132,.15)}
+.cl .ic{width:40px;height:40px;border-radius:11px;background:var(--bg);color:var(--muted);display:grid;place-items:center;flex-shrink:0}
+.cl .w{flex:1;min-width:0}
+.cl .w b{display:block;font-size:15px}
+.cl .w small{font-size:13px;color:var(--muted)}
+.cl .w small em{font-style:normal;color:var(--teal);font-weight:700}
+.cl .a{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.cl .a small{font-size:12px;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.empty{display:grid;place-items:center;text-align:center;color:var(--muted);min-height:260px;font-size:14.5px;line-height:1.7}
+.empty .ei{width:56px;height:56px;border-radius:16px;background:var(--bg);display:grid;place-items:center;margin:0 auto 10px;color:#9AA1BD}
+
+/* platform page */
+.plat-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.case-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.cm{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7;margin-top:10px}
+.cm .src{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin-bottom:2px}
+.cm.agent{background:#F0F4FD}
+.sada-card{border:2px solid var(--mint);background:linear-gradient(180deg,var(--soft),#fff 55%)}
+.sada-hd{display:flex;align-items:center;gap:10px}
+.sada-hd svg.mk{width:42px;height:24px}
+.sada-hd b{font-size:17px;font-weight:800}
+.sada-hd .st{margin-inline-start:auto}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;font-size:14px;margin-top:12px}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:700}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.box h4{font-size:13px;color:var(--muted);font-weight:700}
+.typing::after{content:"▍";color:var(--teal);animation:blink .8s infinite}
+@keyframes blink{50%{opacity:0}}
+.skel{height:11px;border-radius:6px;background:linear-gradient(90deg,var(--line2),#DCEFE5,var(--line2));background-size:200% 100%;animation:sh 1.2s infinite;margin:8px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.route{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px;flex-wrap:wrap}
+.route .arr{color:var(--teal);font-weight:800}
+.consent{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink);cursor:pointer;user-select:none;margin-top:14px;background:var(--bg);border-radius:12px;padding:12px}
+.consent input{accent-color:var(--teal);width:18px;height:18px}
+.fine{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* telecom ticket detail */
+.tk-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.tk-col{display:flex;flex-direction:column;gap:16px}
+.tk-id{font-family:-apple-system,"SF Pro Display",Arial,sans-serif;color:#8A90AC;font-weight:700;font-size:13px;letter-spacing:.5px}
+.tk-h{font-size:21px;font-weight:800;margin:4px 0 12px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.viasada{background:var(--ink);color:var(--brand)}
+.pill.hi{background:#FCE8E8;color:#B3261E}
+.pill.mid{background:#FDF0D5;color:#8A5300}
+.pill.low{background:var(--bg);color:var(--muted)}
+.pill.ok{background:#DDF3EF;color:var(--teal)}
+.pill.wip{background:#E6EEFC;color:#1F57C3}
+.lblx{color:var(--muted);font-size:13.5px;font-weight:700;margin-bottom:10px}
+.tk-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:8px}
+.tk-row span{color:var(--muted);font-size:14px}
+.tk-row b{font-size:15px;font-weight:800}
+.tk-ok{display:flex;align-items:center;gap:10px;background:#E8F7EF;border:1px solid #BFE8D2;border-radius:14px;padding:14px 16px;color:#0B7A47;font-weight:800;font-size:15px}
+.tk-warn{display:flex;align-items:center;gap:10px;background:#FFF7EA;border:1px solid #F5DDB0;border-radius:14px;padding:14px 16px;color:#8A5300;font-weight:700;font-size:14px}
+.sla-big{display:block;font-size:32px;font-weight:900;line-height:1.25;margin:4px 0 12px}
+.sla-bar{height:10px;border-radius:999px;background:var(--line2);overflow:hidden}
+.sla-bar span{display:block;height:100%;border-radius:999px;transition:width .6s,background .4s}
+.sla small{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.ff{color:var(--muted);font-size:12.5px;text-decoration:underline;margin-top:4px}
+.sep{height:1px;background:var(--line2);margin:18px 0 14px}
+.owner{display:flex;align-items:center;gap:12px}
+.owner .av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px}
+.owner .av.none{background:var(--line2);color:var(--muted)}
+.owner b{display:block;font-size:15px}
+.owner small{color:var(--muted);font-size:13px}
+.abtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;font-size:15.5px;font-weight:800;margin-top:12px;transition:.15s}
+.abtn.pri{background:#12A150;color:#fff}.abtn.pri:hover{background:#0E8A44}
+.abtn.sec{background:#fff;color:var(--ink);border:1px solid #DDE1F0}.abtn.sec:hover{border-color:var(--mint)}
+.abtn:disabled{opacity:.55;cursor:default}
+.tnote{font-size:14px;color:#3C4560;margin-top:12px;line-height:1.7}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;font-weight:700}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:13.5px;color:var(--muted);font-weight:700}
+.filters button span{font-weight:500;margin-inline-start:3px}
+.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.team-hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.team-hd .av{width:42px;height:42px;border-radius:12px;background:var(--ink);color:var(--mint);display:grid;place-items:center;font-weight:800;flex:none}
+.team-hd b{display:block;font-size:16px}.team-hd small{color:var(--muted);font-size:13px}
+.team-hd .pill{margin-inline-start:auto}
+.ln{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}.ln b{color:var(--ink)}
+
+/* timeline + log + code */
+.tl{display:flex;flex-direction:column;margin-top:16px}
+.ts{display:flex;gap:14px}
+.ts .m{display:flex;flex-direction:column;align-items:center}
+.ts .k{width:26px;height:26px;border-radius:99px;background:#C9D0DE;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.3s;color:#fff}
+.ts.done .k{background:var(--teal)}
+.ts.cur .k{background:#F2B33D}
+.ts .lnn{width:2px;flex:1;background:#C9D0DE;margin-top:4px;min-height:14px}
+.ts.done .lnn{background:var(--teal)}
+.ts .t{padding-bottom:16px}
+.ts .t b{display:block;font-size:15px}
+.ts .t small{font-size:13px;color:var(--muted)}
+.ts:not(.done):not(.cur) .t{opacity:.5}
+.logbox{margin-top:12px;background:#071A15;border-radius:14px;padding:14px 16px;font-size:13px;color:#D6E2F5;display:flex;flex-direction:column;gap:8px;max-height:330px;overflow:auto}
+.logbox div{display:flex;gap:12px;animation:pop .3s}
+.logbox .tm{color:#8FC7AE;flex:none;font-family:ui-monospace,Menlo,monospace;font-size:12px;padding-top:1px}
+.logbox .who{color:var(--mint);font-weight:700;flex:none}
+.logbox .empty2{color:#8FC7AE}
+pre.code{margin-top:14px;background:#071A15;color:#D6E2F5;border-radius:14px;padding:18px;font-size:12.5px;line-height:1.7;overflow:auto;text-align:left;direction:ltr;font-family:ui-monospace,Menlo,monospace;max-height:420px}
+pre.code .k{color:#8FD3FF}pre.code .s{color:var(--mint)}pre.code .n{color:#FFCB6B}
+.stp{display:flex;align-items:center;gap:12px}
+.stp .n{width:34px;height:34px;border-radius:99px;background:var(--ink);color:var(--mint);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.stp b{display:block;font-size:15px}.stp small{font-size:13px;color:var(--muted)}
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.ins{border:2px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;transition:.2s}
+.ins.on{border-color:var(--mint);background:var(--soft)}
+.ins-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ins-id{display:flex;align-items:center;gap:10px;min-width:0}
+.tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;flex-shrink:0}
+.ins-id b{display:block;font-size:16px}.ins-id small{font-size:12.5px;color:var(--muted)}
+.sw{width:52px;height:30px;border-radius:99px;background:#C9D0DE;padding:3px;display:flex;justify-content:flex-end;flex-shrink:0;transition:.2s}
+.sw span{width:24px;height:24px;border-radius:99px;background:#fff;display:block}
+.sw.on{background:var(--ink);justify-content:flex-start}
+.stats{display:flex;gap:8px}
+.stats div{flex:1;background:var(--bg);border-radius:10px;padding:8px 10px}
+.stats small{display:block;font-size:12px;color:var(--muted)}
+.stats b{font-weight:800}
+.ins.on .stats div{background:#fff}
+.hook{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line2);flex-wrap:wrap}
+.hook .e{font-size:12.5px;background:var(--bg);border-radius:8px;padding:4px 8px;font-family:ui-monospace,Menlo,monospace;direction:ltr}
+.hook .mth{font-size:11.5px;font-weight:800;border-radius:6px;padding:3px 7px;font-family:ui-monospace,Menlo,monospace}
+.hook .mth.p{background:#DDF3EF;color:var(--teal)}.hook .mth.g{background:#E6EEFC;color:#1F57C3}
+.hook .d{flex:1;font-size:14px;color:#4A5070;min-width:160px}
+
+/* ---------- customer phone (preview) ---------- */
+.pv-hd{padding:20px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pv-hd h2{font-size:17px;font-weight:800}
+.pv-hd small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.x-btn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;flex-shrink:0}
+.phone-area{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:6px 16px 18px;overflow:auto}
+.cphone{width:100%;max-width:330px;border-radius:46px;background:#141414;padding:9px;border:2px solid #2B2B2E;box-shadow:0 18px 40px rgba(11,43,35,.18)}
+.screen{border-radius:38px;background:#F1EFFA;color:#151229;height:min(640px,calc(100dvh - 140px));min-height:520px;overflow:hidden;overflow:clip;display:flex;flex-direction:column;position:relative;font-family:"SF Arabic","Geeza Pro",Tajawal,sans-serif}
+.phead{background:linear-gradient(160deg,#4A2FC4 0%,#6A4BE8 55%,#7D5EF5 100%);color:#fff;padding:0 18px 16px}
+.notch{direction:ltr;height:40px;display:flex;justify-content:space-between;align-items:center;padding:4px 10px 0;font-size:13px;font-weight:700;color:#fff}
+.notch .island{width:92px;height:26px;background:#000;border-radius:20px;margin-top:2px}
+.sig{display:inline-flex;align-items:flex-end;gap:2px;font-size:11px}.sig i{display:inline-block;width:3px;background:currentColor;border-radius:1px}.sig i:nth-child(1){height:5px}.sig i:nth-child(2){height:7px}.sig i:nth-child(3){height:9px}
+.apphead{display:flex;align-items:center;gap:10px;padding-top:8px}
+.apphead .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.apphead b{font-size:16px;font-weight:800;display:block;line-height:1.3}
+.apphead small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);font-size:11.5px}
+.apphead small i{width:7px;height:7px;border-radius:50%;background:#3BE58C;display:inline-block}
+.chat{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:9px;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.day{align-self:center;color:#7A7690;font-size:11.5px;font-weight:700;margin:2px 0 4px}
+.msg{max-width:82%;padding:9px 14px;border-radius:18px;font-size:13px;line-height:1.6;animation:pop .3s ease}
+.msg.me{align-self:flex-start;background:#4A2FC4;color:#fff}
+.msg.bot{align-self:flex-end;background:#fff;color:#151229}
+.quick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px}
+.quick button{background:#fff;border:1px solid #D9D2F7;color:#4A2FC4;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;font-family:inherit}
+.quick button:hover{background:#4A2FC4;color:#fff;border-color:#4A2FC4}
+.quick button.hint-pulse{animation:qp 1.6s infinite}
+@keyframes qp{0%{box-shadow:0 0 0 0 rgba(74,47,196,.45)}70%{box-shadow:0 0 0 8px rgba(74,47,196,0)}100%{box-shadow:0 0 0 0 rgba(74,47,196,0)}}
+.composer{display:flex;gap:10px;align-items:center;padding:10px 14px 18px;background:#fff}
+.composer input{flex:1;border:0;background:#F1F0F6;border-radius:999px;padding:11px 16px;font-family:inherit;font-size:13px;outline:0;color:#151229;min-width:0}
+.composer input::placeholder{color:#8C88A0}
+.composer button{background:#4A2FC4;color:#fff;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.ccard{background:#fff;border:1.5px solid #E3DEF7;border-radius:18px;padding:14px 16px;align-self:stretch;animation:pop .35s ease}
+.ccard .t{font-size:15px;font-weight:800;margin-bottom:10px}
+.ccard .r{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;padding:6px 0}
+.ccard .r .b{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center}
+.ccard .r.done .b{background:#12A150;color:#fff}
+.ccard .r.cur{color:#4A2FC4}
+.ccard .r.cur .b{background:#E4DEFA}
+.ccard .r.cur .b::after{content:"";width:10px;height:10px;border-radius:50%;background:#4A2FC4}
+.ccard .r small{display:block;color:#7A7690;font-weight:500;font-size:11.5px}
+.ptoast{position:absolute;top:44px;left:10px;right:10px;background:rgba(255,255,255,.97);color:#151229;border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;gap:10px;align-items:center;transform:translateY(-160%);opacity:0;visibility:hidden;transition:.45s cubic-bezier(.2,.9,.3,1.2);z-index:5;font-size:12px}
+.ptoast.show{transform:none;opacity:1;visibility:visible}
+.ptoast .ic{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#4A2FC4,#7D5EF5);display:grid;place-items:center;flex:none}
+.ptoast small{display:block;color:#6B6784;font-size:10.5px}
+
+/* ---------- tour ---------- */
+.tour{position:fixed;bottom:18px;z-index:30;inset-inline-start:calc(var(--side) + 24px)}
+.tour-pill{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 10px 28px rgba(11,43,35,.3);font-size:14.5px;max-width:min(560px,calc(100vw - 120px))}
+.tour-pill .c{background:var(--mint);color:var(--ink);border-radius:999px;padding:4px 11px;font-weight:800;font-size:13px;flex-shrink:0}
+.tour-pill .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-box{position:absolute;bottom:calc(100% + 10px);inset-inline-start:0;width:400px;max-width:calc(100vw - 32px);background:#fff;border-radius:18px;box-shadow:0 18px 48px rgba(11,43,35,.25);padding:16px;border:1px solid var(--line)}
+.tour-box h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.tour-box p{margin:4px 0 10px;font-size:12.5px;color:var(--muted)}
+.tour-box ol{list-style:none;display:flex;flex-direction:column;gap:4px}
+.tour-box li button{width:100%;display:flex;align-items:center;gap:10px;border-radius:10px;padding:9px 8px;text-align:right;font-size:14px}
+.tour-box li button:hover{background:var(--bg)}
+.tour-box li .k{width:24px;height:24px;border-radius:99px;border:2px solid #C9D0DE;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;color:var(--muted)}
+.tour-box li.done .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.tour-box li.next button{background:var(--soft)}
+.tour-box li small{display:block;font-size:12px;color:var(--muted)}
+.tour-box .who{margin-inline-start:auto;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--bg);color:var(--muted);flex-shrink:0}
+.tour-box .who.c{background:#ECE7FD;color:#4A2FC4}
+.tour-box .who.p{background:#FCE8F3;color:#A0135A}
+.tour-box .who.t{background:#E6EEFC;color:#1F57C3}
+.tour-close{font-size:13px;color:var(--muted);padding:4px 6px}
+
+/* ---------- modal + toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(11,43,35,.45);z-index:40;display:flex;align-items:center;justify-content:center;padding:20px}
+.dlg{background:#fff;border-radius:22px;padding:28px;width:100%;max-width:500px;display:flex;flex-direction:column;gap:14px;text-align:center;animation:pop .35s}
+.dlg svg.mk{width:96px;height:54px;margin:0 auto}
+.dlg h2{font-size:22px}
+.dlg p{font-size:14.5px;color:var(--muted);line-height:1.7}
+.dlg .nums{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dlg .nums div{background:var(--bg);border-radius:14px;padding:10px 16px;font-size:13px;color:var(--muted);min-width:110px}
+.dlg .nums b{display:block;color:var(--teal);font-size:22px}
+.dlg .acts{display:flex;gap:10px;justify-content:center}
+.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-200%);visibility:hidden;background:var(--ink);color:#fff;border-radius:12px;padding:12px 18px;font-size:14px;z-index:50;transition:transform .3s;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:90vw;display:flex;align-items:center;gap:10px}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast b{color:var(--mint)}
+
+/* ---------- responsive ---------- */
+/* < 1280: customer preview becomes a sliding drawer */
+@media (max-width:1279px){
+  .pv{position:fixed;left:0;top:0;bottom:0;height:auto;width:var(--pvw);max-width:94vw;box-shadow:0 0 40px rgba(0,0,0,.2);z-index:25}
+  .app.pv-on ~ .pv-scrim{display:block;position:fixed;inset:0;background:rgba(11,43,35,.35);z-index:24}
+  .plat-grid{grid-template-columns:minmax(0,1fr)}
+}
+/* < 1100: sidebar becomes icons only */
+@media (max-width:1099px){
+  :root{--side:84px}
+  .side{padding:22px 12px;align-items:center}
+  .brand div,.org-txt,.nav .lbl,.tour-open .lbl,.note{display:none}
+  .org{padding:8px;justify-content:center;width:auto}
+  .nav button,.tour-open{justify-content:center;padding:12px}
+  .nav .dot{inset-inline-end:6px;top:6px}
+  .main{padding:24px 22px 110px}
+  .case-detail,.tk-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  :root{--side:60px}
+  .side{padding:16px 6px;gap:16px}
+  .brand svg{width:44px;height:25px}
+  .org{display:none}
+  .nav button{padding:10px}
+  .main{padding:18px 14px 110px;gap:16px}
+  .hd h1{font-size:22px}.hd p{font-size:14px}
+  .hd-act{gap:8px}.hd-act .chip{display:none}.hd-act .btn{padding:9px 11px;font-size:13px;min-height:40px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:14px}.kpi .v{font-size:22px}.kpi .l{font-size:13px}
+  .card{padding:16px}
+  .tour{inset-inline-start:calc(var(--side) + 10px);bottom:12px}
+  .tour-pill{max-width:calc(100vw - var(--side) - 24px);font-size:13px}
+  .tk-row{grid-template-columns:72px minmax(0,1fr)}
+  .sla-big{font-size:26px}
+  .cl{flex-wrap:wrap}.cl .a{flex-direction:row;align-items:center;width:100%;justify-content:space-between;padding-inline-start:52px}
+}
+@media (hover:none){.btn,.nav button{min-height:46px}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mk-dark" viewBox="0 0 204 114">
+<path d="M32 4H96a24 24 0 0 1 24 24V58a24 24 0 0 1-24 24H58L34 108L44 82H32a24 24 0 0 1-24-24V28A24 24 0 0 1 32 4Z" fill="none" stroke="#F2F5F3" stroke-width="8" stroke-linejoin="round"/>
+<path d="M106 4H172a24 24 0 0 1 24 24V58a24 24 0 0 1-24 24H160L170 108L146 82H106a24 24 0 0 1-24-24V28a24 24 0 0 1 24-24Z" fill="none" stroke="#04FF89" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="101" cy="43" r="12" fill="#04FF89"/></symbol>
+<symbol id="mk-light" viewBox="0 0 204 114">
+<path d="M32 4H96a24 24 0 0 1 24 24V58a24 24 0 0 1-24 24H58L34 108L44 82H32a24 24 0 0 1-24-24V28A24 24 0 0 1 32 4Z" fill="none" stroke="#0B2B23" stroke-width="8" stroke-linejoin="round"/>
+<path d="M106 4H172a24 24 0 0 1 24 24V58a24 24 0 0 1-24 24H160L170 108L146 82H106a24 24 0 0 1-24-24V28a24 24 0 0 1 24-24Z" fill="none" stroke="#12C46E" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="101" cy="43" r="12" fill="#12C46E"/></symbol>
+</defs></svg>
+
+<div class="app pv-on" id="app">
+  <aside class="side">
+    <div class="brand"><svg><use href="#mk-dark"/></svg><div><b>SADA <em>AI</em></b><small>بوابة الربط</small></div></div>
+    <div class="org" title="التجربة الحالية"><div class="av2"><span>ب</span><span>م</span></div><div class="org-txt"><b>باقاتي × اتصالات المدى</b><small>تجربة ربط · بيانات افتراضية</small></div></div>
+    <nav class="nav" id="nav">
+      <button data-p="overview" class="on"><i data-i="grid"></i><span class="lbl">نظرة عامة</span><span class="dot"></span></button>
+      <button data-p="plat"><i data-i="inbox"></i><span class="lbl">حالات المنصة</span><span class="dot"></span></button>
+      <button data-p="tel"><i data-i="tower"></i><span class="lbl">بوابة شركة الاتصالات</span><span class="dot"></span></button>
+      <button data-p="log"><i data-i="route"></i><span class="lbl">مسار الحالة</span><span class="dot"></span></button>
+      <button data-p="api"><i data-i="code"></i><span class="lbl">الربط والـ API</span><span class="dot"></span></button>
+    </nav>
+  </aside>
+
+  <main class="main" id="main"></main>
+
+  <aside class="pv" id="pv">
+    <div class="pv-hd"><div><h2>معاينة العميل</h2><small>كما يشوفها عميل باقاتي على جواله</small></div><button class="x-btn" id="pvClose" aria-label="إغلاق"><i data-i="x"></i></button></div>
+    <div class="phone-area">
+      <div class="cphone"><div class="screen">
+        <div class="ptoast" id="ptoast"><div class="ic"><i data-i="bubble" data-c="#fff"></i></div><div><b id="ptT"></b><small id="ptS"></small></div></div>
+        <div class="phead">
+          <div class="notch"><span class="en">9:41</span><span class="island"></span><span class="en sig">5G <i></i><i></i><i></i></span></div>
+          <div class="apphead"><span style="display:grid"><i data-i="chevR" data-s="22"></i></span><span class="ic"><i data-i="bubble"></i></span><div><b>خدمة العملاء</b><small><i></i>متصل الحين</small></div></div>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="quick" id="quick"></div>
+        <div class="composer"><input id="cin" placeholder="اكتب رسالتك..."><button id="csend" aria-label="إرسال"><i data-i="send"></i></button></div>
+      </div></div>
+    </div>
+  </aside>
+</div>
+<div class="pv-scrim" id="pvScrim"></div>
+
+<div class="tour" id="tour">
+  <div class="tour-box" id="tourBox" hidden></div>
+  <button class="tour-pill" id="tourPill"><span class="c" id="tourC">0/4</span><span class="t" id="tourT"></span></button>
+</div>
+
+<div class="modal" id="done" hidden><div class="dlg">
+  <svg class="mk"><use href="#mk-light"/></svg>
+  <h2>انحلت، والعميل شرح مرة وحدة بس</h2>
+  <p>نفس الشكوى من أول رسالة لين الحل: رقم واحد للحالة، ومسؤول واضح في كل لحظة، والعميل يعرف وين وصلت.</p>
+  <div class="nums"><div><b>1</b>مرة شرح</div><div><b>0</b>أسئلة مكررة</div><div><b id="dLeft">—</b>قبل نهاية المدة</div></div>
+  <div class="acts"><button class="btn dark" id="again">ابدأ من جديد</button><button class="btn" id="doneClose">إغلاق</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ICONS={
+ grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ inbox:'<path d="M3 13l3-8h12l3 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 13h5l1 3h6l1-3h5"/>',
+ tower:'<path d="M12 10v11M8.5 21h7M9 13l3-3 3 3"/><path d="M7.5 7.5a6.4 6.4 0 0 1 9 0M5 5a10 10 0 0 1 14 0"/>',
+ route:'<circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.2 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.8"/>',
+ code:'<path d="M9 8l-5 4 5 4M15 8l5 4-5 4"/>',
+ flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>',
+ bubble:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-4 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',
+ chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ call:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+ ticket:'<path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/><path d="M14 5v14" stroke-dasharray="2 2"/>',
+ signal:'<path d="M5 20v-4M10 20v-8M15 20v-12M20 20V4"/>',
+ doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ checkc:'<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.5 12.5l3 3 6-6" stroke="#fff" stroke-width="2.4"/>',
+ spark:'<path d="M12 3v18M3 12h18" stroke-width="3.2"/>',
+ chevR:'<path d="M9 5l7 7-7 7"/>',
+ chevL:'<path d="M15 5l-7 7 7 7"/>',
+ send:'<path d="M4 4l16.5 7L14 13.5 11.5 20z" transform="scale(-1,1) translate(-24,0)"/>',
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ arrowL:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+ shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+function ic(n,sz=20,c='currentColor'){return `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||''}</svg>`}
+function fillIcons(root=document){root.querySelectorAll('i[data-i]').forEach(e=>{if(!e.innerHTML)e.innerHTML=ic(e.dataset.i,+(e.dataset.s||(e.closest('.apphead')?18:20)),e.dataset.c||'currentColor');e.style.display='inline-flex';e.style.fontStyle='normal'})}
+const now=()=>new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const SLA_TOTAL=5*24*60;
+function fmtLeft(m){const d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d} يوم${h?' و'+h+' س':''}`:h?`${h} ساعة`:`${Math.max(1,Math.round(m))} دقيقة`}
+function daysTxt(m){const d=Math.ceil(m/1440);return m<1440?fmtLeft(m):d===1?'يوم':d===2?'يومين':`${d} أيام`}
+function slaColor(left){const p=left/SLA_TOTAL;return p>.5?'var(--mint)':p>.25?'#F2B33D':'var(--red)'}
+let toastT;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+
+/* ================= state ================= */
+let S, page='overview', telTab='inbox', telFilter='all', events=[];
+function fresh(){return{complained:false,analyzing:false,analyzed:false,typed:false,consent:false,transferred:false,tAccepted:false,resolved:false,infoReq:false,
+  platSel:null,telSel:null,slaLeft:SLA_TOTAL,transferAt:null,note:'',
+  sadaId:'SADA-'+(4800+Math.floor(Math.random()*180)),telId:'TC-'+(90210+Math.floor(Math.random()*80))}}
+const OTHER_PLAT=[
+  {id:'4790',who:'عبدالله السبيعي',ch:'chat',line:'استفسار عن فاتورة الشهر',st:'<span class="st pend">على المنصة</span>'},
+  {id:'4795',who:'سارة الغامدي',ch:'call',line:'تبي تغيّر الباقة لسنوية',st:'<span class="st ok">انحلت</span>'},
+  {id:'4777',who:'تركي الزهراني',ch:'chat',line:'كود الخصم ما اشتغل',st:'<span class="st ok">انحلت</span>'},
+];
+const MOCK_TEL=[
+  {id:'TC-90207',title:'الشريحة الجديدة ما تشتغل',who:'نوف الحربي',src:'sada',srcName:'باقاتي',ch:'ticket',pri:'hi',st:'wip',owner:'ريم',team:'فريق التفعيل',left:2.4*1440,story:'استلمت شريحة eSIM وما تتصل بالشبكة',tried:'إعادة إرسال رمز الـ QR من المنصة'},
+  {id:'TC-90201',title:'رصيد الباقة ما انضاف بعد التجديد',who:'سلطان القحطاني',src:'sada',srcName:'عروضي',ch:'ticket',pri:'mid',st:'new',owner:null,team:'فريق الفوترة',left:4.1*1440,story:'جدّد الباقة الشهرية والرصيد للحين قديم',tried:'التحقق من نجاح الدفع'},
+  {id:'TC-90196',title:'انقطاع الإنترنت المنزلي',who:'أحمد الدوسري',src:'call',srcName:'مركز الاتصال',ch:'call',pri:'hi',st:'wip',owner:'ماجد',team:'فريق الشبكة',left:0.7*1440,story:'الراوتر ما يلقط إشارة من يومين',tried:'إعادة تشغيل الراوتر'},
+  {id:'TC-90190',title:'نقل رقم من مشغّل آخر متأخر',who:'هيا العنزي',src:'sada',srcName:'باقاتي',ch:'ticket',pri:'mid',st:'wip',owner:'ريم',team:'فريق التفعيل',left:3.2*1440,story:'طلب نقل الرقم من 3 أيام وما اكتمل',tried:'تأكيد بيانات الهوية'},
+  {id:'TC-90188',title:'ضعف تغطية في حي النرجس',who:'بلاغ داخلي',src:'internal',srcName:'مراقبة الشبكة',ch:'signal',pri:'low',st:'wip',owner:'ماجد',team:'فريق الشبكة',left:4.6*1440,story:'تراجع جودة الإشارة في 3 أبراج',tried:'فحص عن بعد'},
+  {id:'TC-90182',title:'خصم مكرر على الفاتورة',who:'ريما الشهري',src:'app',srcName:'تطبيق المشغّل',ch:'chat',pri:'mid',st:'done',owner:'عبدالرحمن',team:'فريق الفوترة',left:2*1440,story:'انخصم مبلغ الباقة مرتين',tried:'—',note:'تم استرجاع المبلغ المكرر'},
+  {id:'TC-90175',title:'تفعيل باقة تجوال',who:'فهد المطيري',src:'sada',srcName:'عروضي',ch:'ticket',pri:'low',st:'done',owner:'ريم',team:'فريق التفعيل',left:3*1440,story:'باقة التجوال ما تفعّلت قبل السفر',tried:'إعادة الشراء',note:'تم تفعيل التجوال يدويًا'},
+];
+const SRC_LBL={sada:'عبر صدى',call:'مكالمة',internal:'داخلي',app:'تطبيق المشغّل'};
+const TEAMS=[
+  {name:'فريق التفعيل',lead:'ريم',open:9,sla:96,members:5},
+  {name:'فريق الفوترة',lead:'عبدالرحمن',open:6,sla:91,members:4},
+  {name:'فريق الشبكة',lead:'ماجد',open:12,sla:84,members:7},
+  {name:'الدعم الفني',lead:'لمى',open:4,sla:98,members:3},
+];
+const RECENT=[
+  {id:'SADA-4766',issue:'الشريحة الجديدة ما تشتغل',from:'باقاتي',owner:'اتصالات المدى · التفعيل',left:'باقي يومين',st:'<span class="st wip">قيد المعالجة</span>'},
+  {id:'SADA-4759',issue:'رصيد الباقة ما انضاف',from:'عروضي',owner:'اتصالات المدى · الفوترة',left:'باقي 4 أيام',st:'<span class="st new">بانتظار الاستلام</span>'},
+  {id:'SADA-4741',issue:'خصم مكرر على البطاقة',from:'باقاتي',owner:'باقاتي · المدفوعات',left:'—',st:'<span class="st ok">انحلت</span>'},
+  {id:'SADA-4733',issue:'تفعيل باقة تجوال',from:'عروضي',owner:'اتصالات المدى · التفعيل',left:'—',st:'<span class="st ok">انحلت</span>'},
+];
+let telCases=[];
+function log(who,txt){events.unshift({t:now(),who,txt});if(page==='log')renderLog()}
+
+/* ================= navigation ================= */
+function go(p){page=p;$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));render();window.scrollTo({top:0,behavior:'smooth'});updateDots()}
+$$('#nav button').forEach(b=>b.onclick=()=>{if(b.dataset.p==='tel'&&page==='tel'){S.telSel=null;telTab='inbox'}go(b.dataset.p)});
+function render(){
+  const m=$('#main');
+  ({overview:renderOverview,plat:renderPlatPage,tel:renderTelPage,log:renderLog,api:renderApi})[page]();
+  fillIcons(m);
+}
+function hd(title,sub,extra=''){return `<header class="hd"><div><h1>${title}</h1><p>${sub}</p></div><div class="hd-act"><span class="chip live">مباشر</span>${extra}<button class="btn" id="resetBtn">${ic('refresh',18)} إعادة العرض</button><button class="btn pv-t ${$('#app').classList.contains('pv-on')?'on':''}" id="pvBtn">${ic('phone',18)} معاينة العميل</button></div></header>`}
+function bindHd(){const r=$('#resetBtn');if(r)r.onclick=reset;const p=$('#pvBtn');if(p)p.onclick=()=>setPv(!$('#app').classList.contains('pv-on'))}
+function setPv(on){$('#app').classList.toggle('pv-on',on);const b=$('#pvBtn');if(b)b.classList.toggle('on',on)}
+$('#pvClose').onclick=()=>setPv(false);$('#pvScrim').onclick=()=>setPv(false);
+function updateDots(){
+  const want=!S.complained?null:!S.transferred?'plat':!S.resolved?'tel':null;
+  $$('#nav button').forEach(b=>b.querySelector('.dot').classList.toggle('show',b.dataset.p===want&&page!==want));
+}
+
+/* ================= overview ================= */
+function liveRow(){
+  if(!S.complained)return '';
+  const st=S.resolved?'<span class="st ok">انحلت</span>':S.tAccepted?'<span class="st wip">قيد المعالجة</span>':S.transferred?'<span class="st new">بانتظار الاستلام</span>':S.analyzed?'<span class="st wait">جاهزة للتحويل</span>':'<span class="st wait">جديدة على المنصة</span>';
+  const owner=S.transferred?'اتصالات المدى · التفعيل':'باقاتي · نورة';
+  return `<tr class="click flash" data-go="${S.transferred?'tel':'plat'}"><td class="en" style="text-align:right">${S.sadaId}</td><td><b>الباقة ما تفعّلت بعد الشراء</b></td><td>باقاتي</td><td>${owner}</td><td>${S.transferred&&!S.resolved?'باقي '+daysTxt(S.slaLeft):'—'}</td><td>${st}</td></tr>`;
+}
+function renderOverview(){
+  const bars=[[212,'أ1'],[238,'أ2'],[251,'أ3'],[244,'أ4'],[276,'أ5'],[301+(S.transferred?1:0),'هذا الأسبوع']];
+  const mx=Math.max(...bars.map(b=>b[0]));
+  $('#main').innerHTML=hd('نظرة عامة','أداء صدى بين منصة باقاتي واتصالات المدى')+`
+  <section class="kpis">
+    <div class="card kpi dk"><div class="l">حالات انتقلت عبر صدى</div><div class="v num">${(1284+(S.transferred?1:0)).toLocaleString('en-US')}</div><div class="s">▲ 18% عن الفترة السابقة</div></div>
+    <div class="card kpi"><div class="l">متوسط زمن التحويل</div><div class="v num">38 <small>ثانية</small></div><div class="s">بدل يوم كامل بالإيميل</div></div>
+    <div class="card kpi"><div class="l">انحلت ضمن المدة</div><div class="v num">94%</div><div class="bar"><i style="width:94%"></i></div></div>
+    <div class="card kpi"><div class="l">مرات إعادة الشرح</div><div class="v num">1</div><div class="s">لكل حالة، بدل 3 قبل صدى</div></div>
+  </section>
+  <section class="row">
+    <div class="card"><div class="card-hd"><h2>الحالات الأسبوعية عبر صدى</h2><span class="sub" style="margin:0">حالة</span></div>
+      <div class="chart">${bars.map((b,i)=>`<div class="c ${i===bars.length-1?'now':''}">${i===bars.length-1?`<b class="num">${b[0]}</b>`:''}<i style="height:${Math.round(b[0]/mx*100)}%"></i></div>`).join('')}</div>
+      <div class="chart-x">${bars.map(b=>`<span>${b[1]}</span>`).join('')}</div></div>
+    <div class="card"><h2>مين المسؤول عن الحالات؟</h2>
+      <div class="dist"><i style="width:62%;background:var(--ink)"></i><i style="width:38%;background:var(--mint)"></i></div>
+      <div class="leg" style="--c:var(--ink)"><span>شركة الاتصالات</span><b class="num">62%</b></div>
+      <div class="leg" style="--c:var(--mint)"><span>منصة الباقات</span><b class="num">38%</b></div>
+      <div class="hint">صدى يوجّه كل حالة حسب القاعدة: <b>الفوترة والطلب على المنصة، والشبكة والتفعيل على شركة الاتصالات.</b></div></div>
+  </section>
+  <section class="card"><div class="card-hd"><h2>آخر الحالات</h2><button class="link" id="toLog">مسار الحالة ${ic('arrowL',16)}</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>رقم صدى</th><th>المشكلة</th><th>من</th><th>المسؤول الحين</th><th>المدة</th><th>الحالة</th></tr></thead>
+    <tbody>${liveRow()}${RECENT.map(r=>`<tr><td class="en" style="text-align:right">${r.id}</td><td>${r.issue}</td><td>${r.from}</td><td>${r.owner}</td><td>${r.left}</td><td>${r.st}</td></tr>`).join('')}</tbody></table></div></section>`;
+  bindHd();$('#toLog').onclick=()=>go('log');
+  $$('tr[data-go]').forEach(r=>r.onclick=()=>go(r.dataset.go));
+}
+
+/* ================= platform ================= */
+let platCases=[];
+function platStatus(c){
+  if(!c.isMain)return c.st;
+  if(S.resolved)return '<span class="st ok">انحلت</span>';
+  if(S.transferred)return '<span class="st wip">عند شركة الاتصالات</span>';
+  if(S.analyzed)return '<span class="st wait">جاهزة للتحويل</span>';
+  return '<span class="st new">جديدة</span>';
+}
+function renderPlatPage(){
+  const list=platCases.length?platCases:OTHER_PLAT;
+  $('#main').innerHTML=hd('حالات المنصة','صندوق دعم باقاتي، ولوحة صدى بجانب كل حالة')+`
+  <section class="plat-grid">
+    <div class="card"><div class="card-hd"><h2>الحالات المفتوحة</h2><span class="st pend">${list.length}</span></div>
+      <div class="stack" style="margin-top:14px">${list.map(c=>`<button class="cl ${S.platSel===c.id?'on':''} ${c.isMain&&!S.platSel?'hl':''}" data-id="${c.id}">
+        <span class="ic">${ic(c.ch,19)}</span><span class="w"><b>${c.who}</b><small>${c.line}</small></span><span class="a">${platStatus(c)}<small class="en">#${c.id}</small></span></button>`).join('')}</div>
+      ${!S.complained?`<div class="hint">ما فيه حالة جديدة. ابدأ من <b>معاينة العميل</b> واكتب الشكوى.</div>`:''}
+    </div>
+    <div id="platDetail"></div>
+  </section>`;
+  bindHd();
+  $$('#main .cl').forEach(b=>b.onclick=()=>{S.platSel=b.dataset.id;renderPlatPage();fillIcons($('#main'));if(innerWidth<1280){const d=$('#platDetail');if(d)scrollTo({top:scrollY+d.getBoundingClientRect().top-16,behavior:'smooth'})}});
+  renderPlatDetail();
+}
+function renderPlatDetail(){
+  const d=$('#platDetail');if(!d)return;
+  if(!S.platSel){d.innerHTML=`<div class="card"><div class="empty"><div><div class="ei">${ic('inbox',26)}</div>${S.complained?'افتح الحالة الجديدة <b>#4821</b> من القائمة':'اختر حالة من القائمة'}</div></div></div>`;return}
+  if(S.platSel!=='4821'){d.innerHTML=`<div class="card"><div class="empty"><div><div class="ei">${ic('doc',26)}</div>حالة عادية على المنصة، ما تحتاج شركة الاتصالات</div></div></div>`;return}
+  d.innerHTML=`<div class="case-detail">
+    <div class="card"><div class="card-hd"><div><h2>محمد العتيبي</h2><p class="sub">طلب <span class="en">ORD-77310</span> · باقة 5G شهرية</p></div>${platStatus({isMain:1})}</div>
+      <p class="sub" style="margin-top:16px;font-weight:700;color:var(--ink)">كل ما قاله العميل، من كل القنوات</p>
+      <div class="cm"><div class="src">${ic('call',14)} مكالمة · أمس 9:12م · مع موظف آخر</div>"شريت باقة 5G من التطبيق، انخصم المبلغ، بس الباقة ما اشتغلت."</div>
+      <div class="cm agent"><div class="src">${ic('cog',14)} إجراء المنصة · أمس 9:20م</div>إعادة إرسال طلب التفعيل · <b style="color:var(--red)">فشل</b></div>
+      <div class="cm"><div class="src">${ic('chat',14)} محادثة التطبيق · اليوم ${S.complainAt||now()}</div>"اشتريت باقة 5G أمس، وللحين ما تفعّلت!"</div>
+      <div class="cm agent"><div class="src">${ic('doc',14)} بيانات الطلب</div>الدفع مكتمل · الشريحة نشطة · التفعيل عند المشغّل: <b>معلّق</b></div>
+    </div>
+    <div class="card sada-card" id="sadaPanel"></div>
+  </div>`;
+  renderSada();
+}
+function renderSada(){
+  const p=$('#sadaPanel');if(!p)return;
+  let h=`<div class="sada-hd"><svg class="mk"><use href="#mk-light"/></svg><b>صدى</b>${S.transferred?'<span class="st wip">محوّلة</span>':S.analyzed?'<span class="st ok">جاهز</span>':''}</div>`;
+  if(!S.analyzed&&!S.analyzing){
+    h+=`<p class="sub">صدى يقرأ المكالمة والمحادثة وبيانات الطلب، ويطلع لك ملخص ومين المسؤول.</p><button class="btn dark block" id="analyzeBtn" style="margin-top:16px">${ic('sparkle',18)} حلّل بصدى</button>`;
+  }else if(S.analyzing){
+    h+=`<div class="box"><h4>يقرأ 4 رسائل من 3 قنوات...</h4><div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div></div>`;
+  }else{
+    h+=`<div class="box"><h4>الملخص</h4><dl class="kv"><dt>المشكلة</dt><dd id="ty1"></dd><dt>وش انجرّب</dt><dd id="ty2"></dd><dt>المطلوب</dt><dd id="ty3"></dd></dl></div>
+      <div class="box"><h4>المسؤول</h4><div class="route"><span>المنصة</span><span class="arr">←</span><b>اتصالات المدى · فريق التفعيل</b></div>
+      <p class="sub" style="font-size:13px">السبب: الدفع تم والتفعيل معلّق عند المشغّل · الأولوية <b style="color:var(--red)">عالية</b></p>
+      <div class="bar"><i id="confBar" style="width:0"></i></div><p class="sub" style="font-size:12px;margin-top:4px">ثقة التصنيف 92%</p></div>`;
+    if(!S.transferred){
+      h+=`<label class="consent"><input type="checkbox" id="consent" ${S.consent?'checked':''}> العميل وافق على مشاركة الملخص مع شركة الاتصالات</label>
+        <button class="abtn pri" id="transferBtn" ${S.consent?'':'disabled'}>حوّل لشركة الاتصالات بنقرة</button><div class="fine">ينتقل الملخص فقط · البيانات داخل المملكة</div>`;
+    }else{
+      h+=`<div class="box">${slaBlock(S.slaLeft,S.resolved,false)}</div>
+        <div class="box"><h4>الحالة الحين</h4><p style="margin-top:6px;font-size:14px">${S.resolved?'<span class="st ok">انحلت</span> '+S.note:S.tAccepted?'ريم (فريق التفعيل) ماسكتها':'وصلت لنظام شركة الاتصالات، بانتظار الاستلام'}</p>${S.infoReq?'<p class="sub" style="font-size:13px;color:var(--warn)">شركة الاتصالات طلبت رقم الطلب، وصدى أرسله تلقائيًا من الملف.</p>':''}</div>`;
+    }
+  }
+  p.innerHTML=h;
+  const T=['باقة 5G ما تفعّلت بعد الشراء، والمبلغ انخصم','إعادة التفعيل من المنصة (فشلت)','تفعيل الباقة من شركة الاتصالات'];
+  if(S.analyzed&&!S.typed){S.typed=true;T.forEach((t,i)=>type('#ty'+(i+1),t,i*550));setTimeout(()=>{const b=$('#confBar');if(b)b.style.width='92%'},80)}
+  else if(S.analyzed){T.forEach((t,i)=>{const e=$('#ty'+(i+1));if(e)e.textContent=t});const b=$('#confBar');if(b)b.style.width='92%'}
+  const a=$('#analyzeBtn');if(a)a.onclick=analyze;
+  const c=$('#consent');if(c)c.onchange=()=>{S.consent=c.checked;$('#transferBtn').disabled=!c.checked;if(c.checked)log('نورة · باقاتي','سجّلت موافقة العميل على مشاركة الملخص')};
+  const t=$('#transferBtn');if(t)t.onclick=transfer;
+}
+function type(sel,txt,delay){setTimeout(()=>{const e=$(sel);if(!e)return;e.classList.add('typing');let i=0;const iv=setInterval(()=>{const el=$(sel);if(!el){clearInterval(iv);return}el.textContent=txt.slice(0,++i);if(i>=txt.length){clearInterval(iv);el.classList.remove('typing')}},22)},delay)}
+function analyze(){S.analyzing=true;renderSada();setTimeout(()=>{S.analyzing=false;S.analyzed=true;log('صدى','لخّص 4 رسائل من 3 قنوات، وحدد المسؤول: اتصالات المدى · فريق التفعيل (ثقة 92%)');if(page==='plat'){const y=scrollY;renderPlatPage();fillIcons($('#main'));scrollTo(0,y)}tourUpdate()},1700)}
+function transfer(){
+  S.transferred=true;S.transferAt=Date.now();
+  log('نورة · باقاتي','حوّلت الحالة بنقرة وحدة');
+  log('صدى',`أنشأ تذكرة ${S.telId} بصيغة TMF621 في نظام اتصالات المدى، وبدأ عدّاد المدة (5 أيام)`);
+  telCases=[{id:S.telId,title:'الباقة ما تفعّلت بعد الشراء',who:'محمد العتيبي',src:'sada',srcName:'باقاتي',ch:'ticket',pri:'hi',team:'فريق التفعيل',isMain:true},...telCases.filter(t=>!t.isMain)];
+  renderPlatPage();fillIcons($('#main'));
+  toast(`${ic('check',18,'#3DDC84')} انتقلت الحالة <b>${S.sadaId}</b> لاتصالات المدى كتذكرة <span class="en">${S.telId}</span>`);
+  setTimeout(()=>{renderCard();ptoast('خدمة العملاء · تحديث على شكواك','وصلت شكواك لشركة الاتصالات، وما تحتاج تعيد الشرح');},900);
+  startClock();updateDots();tourUpdate();
+}
+
+/* ================= telecom ================= */
+function tStatus(t){return t.isMain?(S.resolved?'done':S.tAccepted?'wip':'new'):t.st}
+function tLeft(t){return t.isMain?S.slaLeft:t.left}
+function stPill(st){return st==='done'?'<span class="pill ok">مغلقة</span>':st==='wip'?'<span class="pill wip">قيد العمل</span>':'<span class="pill hi">جديدة</span>'}
+function priPill(p){return p==='hi'?'<span class="pill hi">أولوية عالية</span>':p==='mid'?'<span class="pill mid">أولوية متوسطة</span>':'<span class="pill low">أولوية عادية</span>'}
+function renderTelPage(){
+  const seg=`<div class="seg">${[['inbox','الوارد'],['teams','الفرق'],['reports','التقارير']].map(t=>`<button data-t="${t[0]}" class="${telTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
+  let body='';
+  if(telTab==='inbox')body=S.telSel?ticketHtml(telCases.find(t=>t.id===S.telSel)):inboxHtml();
+  else if(telTab==='teams')body=teamsHtml();else body=reportsHtml();
+  $('#main').innerHTML=hd('بوابة شركة الاتصالات','اتصالات المدى · فريق خدمة العملاء')+seg+body;
+  bindHd();
+  $$('.seg button').forEach(b=>b.onclick=()=>{telTab=b.dataset.t;S.telSel=null;render()});
+  if(telTab==='inbox'){if(S.telSel)bindTicket(telCases.find(t=>t.id===S.telSel));else bindInbox()}
+}
+function inboxHtml(){
+  const open=telCases.filter(t=>tStatus(t)!=='done'),via=telCases.filter(t=>t.src==='sada'),near=open.filter(t=>tLeft(t)<1440),done=telCases.filter(t=>tStatus(t)==='done');
+  const F={all:telCases,sada:via,open:open,done:done};
+  return `<section class="kpis">
+    <div class="card kpi dk"><div class="l">تذاكر مفتوحة</div><div class="v num">${open.length}</div><div class="s">${via.filter(t=>tStatus(t)!=='done').length} منها وصلت عبر صدى</div></div>
+    <div class="card kpi"><div class="l">قرب موعدها</div><div class="v num" style="color:${near.length?'var(--red)':'inherit'}">${near.length}</div><div class="s">باقي أقل من يوم</div></div>
+    <div class="card kpi"><div class="l">انحلت اليوم</div><div class="v num">${done.length}</div><div class="s up">▲ ضمن المدة</div></div>
+    <div class="card kpi"><div class="l">اتصالات بالعميل لاستكمال المعلومات</div><div class="v num">0</div><div class="s">للتذاكر اللي جت عبر صدى</div></div>
+  </section>
+  <section class="card"><div class="card-hd" style="flex-wrap:wrap"><h2>الوارد</h2><div class="filters">${[['all','الكل'],['sada','عبر صدى'],['open','مفتوحة'],['done','مغلقة']].map(f=>`<button data-f="${f[0]}" class="${telFilter===f[0]?'on':''}">${f[1]}<span>${F[f[0]].length}</span></button>`).join('')}</div></div>
+    <div class="stack" style="margin-top:14px">${F[telFilter].map(t=>{const st=tStatus(t),l=tLeft(t);return `<button class="cl ${t.isMain&&st==='new'?'hl':''}" data-id="${t.id}">
+      <span class="ic">${ic(t.ch,19)}</span><span class="w"><b>${t.title}</b><small><span class="en">${t.id}</span> · ${t.who} · ${t.src==='sada'?`<em>عبر صدى · ${t.srcName}</em>`:SRC_LBL[t.src]}</small></span>
+      <span class="a">${stPill(st)}<small style="color:${st!=='done'&&l<1440?'var(--red)':'var(--muted)'}">${st==='done'?'انحلت':'باقي '+daysTxt(l)}</small></span></button>`}).join('')||'<div class="empty" style="min-height:140px">ما فيه تذاكر هنا</div>'}</div></section>`;
+}
+function bindInbox(){
+  $$('.filters button').forEach(b=>b.onclick=()=>{telFilter=b.dataset.f;render()});
+  $$('#main .cl').forEach(b=>b.onclick=()=>{S.telSel=b.dataset.id;render()});
+}
+function slaBlock(left,done,ff){
+  const used=SLA_TOTAL-left,day=Math.min(5,Math.floor(used/1440)+1),pct=Math.max(3,Math.round(used/SLA_TOTAL*100)),late=left<=SLA_TOTAL*.25&&!done;
+  return `<div class="sla"><div class="lblx" style="margin:0">مدة المعالجة</div><b class="sla-big" style="color:${late?'var(--red)':'inherit'}">${done?'انحلت قبل الموعد':'باقي '+daysTxt(left)}</b>
+    <div class="sla-bar"><span style="width:${pct}%;background:${done?'var(--mint)':slaColor(left)}"></span></div>
+    <small>اليوم ${day} من 5 · ينبّه صدى قبل يوم من الموعد</small>${ff?'<button class="ff" id="ffBtn">قدّم الوقت يومين (للعرض)</button>':''}</div>`;
+}
+function ticketHtml(t){
+  const main=!!t.isMain,st=tStatus(t);
+  const ownerName=main?(S.tAccepted?'ريم':null):t.owner;
+  const owner=ownerName?`<div class="av">${ownerName[0]}</div><div><b>${ownerName}</b><small>${t.team}</small></div>`:`<div class="av none">—</div><div><b>غير مستلمة</b><small>${t.team}</small></div>`;
+  const story=main?'اشترى باقة 5G أمس وما تفعّلت':t.story,tried=main?'إعادة التفعيل من المنصة':t.tried;
+  const cust=main?'محمد · عميل منصة الباقات':t.src==='sada'?`${t.who.split(' ')[0]} · عميل ${t.srcName}`:t.who;
+  const note=main?S.note:t.note, src=t.src==='sada'?'المنصة':'العميل';
+  let act;
+  if(st==='done')act=`<button class="abtn pri" disabled>${ic('check',18)} انحلت</button>${note?`<div class="tnote">${note}${t.src==='sada'?'<br><span class="sub" style="font-size:13px">رجع الخبر للمنصة وللعميل تلقائيًا عن طريق صدى</span>':''}</div>`:''}`;
+  else if(st==='new')act=`<button class="abtn pri" id="acceptBtn">استلمها</button><button class="abtn sec" id="infoBtn">اطلب معلومة من ${src}</button>`;
+  else act=`<button class="abtn pri" id="resolveBtn">${ic('check',18)} تم الحل</button>${main&&S.infoReq?'<button class="abtn sec" disabled>تم استلام المعلومة من صدى</button>':`<button class="abtn sec" id="infoBtn">اطلب معلومة من ${src}</button>`}`;
+  return `<button class="back" id="tBack">${ic('chevR',16)} الوارد</button>
+  <section class="tk-grid">
+    <div class="tk-col">
+      <div class="card"><div class="tk-id">${t.id}</div><div class="tk-h">${t.title}</div>
+        <div class="pills">${t.src==='sada'?`<span class="pill viasada">${ic('spark',12)} وصلت عبر صدى</span>`:`<span class="pill low">${SRC_LBL[t.src]}</span>`}${priPill(t.pri)}${st!=='new'?stPill(st):''}</div></div>
+      <div class="card"><div class="lblx">${t.src==='sada'?'ملخص من صدى':'تفاصيل البلاغ'}</div>
+        <div class="tk-row"><span>العميل</span><b>${cust}</b></div>
+        <div class="tk-row"><span>القصة</span><b>${story}</b></div>
+        <div class="tk-row"><span>وش انجرّب</span><b>${tried}</b></div>
+        ${main&&S.infoReq?'<div class="tk-row"><span>رقم الطلب</span><b class="en" style="text-align:right">ORD-77310</b></div>':''}</div>
+      ${t.src==='sada'?`<div class="tk-ok">${ic('checkc',22,'#12A150')} كل المعلومات موجودة، ما يحتاج تتصل بالعميل</div>`:`<div class="tk-warn">${ic('call',18)} بلاغ مباشر: غالبًا بتحتاج تتصل بالعميل عشان تكمّل التفاصيل</div>`}
+    </div>
+    <div class="tk-col"><div class="card">
+      ${slaBlock(tLeft(t),st==='done',main&&S.tAccepted&&!S.resolved)}
+      <div class="sep"></div><div class="lblx">المسؤول</div><div class="owner">${owner}</div>${act}
+    </div></div>
+  </section>`;
+}
+function bindTicket(t){
+  $('#tBack').onclick=()=>{S.telSel=null;render()};
+  const ac=$('#acceptBtn'),inf=$('#infoBtn'),rs=$('#resolveBtn'),ff=$('#ffBtn');
+  if(t.isMain){
+    if(ac)ac.onclick=()=>{S.tAccepted=true;log('ريم · اتصالات المدى','استلمت التذكرة · فريق التفعيل');render();renderCard();ptoast('خدمة العملاء · شكواك قيد المعالجة','فريق التفعيل عند شركة الاتصالات ماسك شكواك الحين');toast(`${ic('check',18,'#3DDC84')} وصل للعميل تحديث: شكواك عند فريق التفعيل`);tourUpdate()};
+    if(inf)inf.onclick=()=>{S.infoReq=true;log('ريم · اتصالات المدى','طلبت رقم الطلب من المنصة');log('صدى','ردّ تلقائيًا من ملف الحالة: ORD-77310، بدون ما يرجع للعميل');render();toast('صدى ردّ من ملف الحالة، بدون ما يرجع للعميل')};
+    if(rs)rs.onclick=resolve;
+    if(ff)ff.onclick=()=>{S.slaLeft=Math.max(SLA_TOTAL*.12,S.slaLeft-2*1440);if(S.slaLeft<=SLA_TOTAL*.25){log('صدى','تنبيه: باقي أقل من يوم على الموعد، أُرسل تنبيه لمشرف فريق التفعيل');toast('صدى نبّه مشرف فريق التفعيل: باقي أقل من يوم')}else log('صدى','مرّ يومين على الحالة، والعدّاد يمشي');render();renderCard()};
+  }else{
+    if(ac)ac.onclick=()=>{t.st='wip';t.owner='ريم';log('ريم · اتصالات المدى',`استلمت ${t.id}`);render()};
+    if(inf)inf.onclick=()=>{inf.disabled=true;inf.textContent=t.src==='sada'?'صدى أرسل المعلومة من ملف الحالة':'أُرسل طلب للعميل';log(t.src==='sada'?'صدى':'النظام',t.src==='sada'?`ردّ على ${t.id} من ملف الحالة`:`أُرسل طلب معلومة للعميل · ${t.id}`)};
+    if(rs)rs.onclick=()=>{t.st='done';t.note='تم الحل';log((t.owner||'ريم')+' · اتصالات المدى',`أغلق ${t.id}`);render()};
+  }
+}
+function teamsHtml(){
+  return `<section class="teams">${TEAMS.map(t=>`<div class="card"><div class="team-hd"><div class="av">${t.lead[0]}</div><div><b>${t.name}</b><small>المشرف: ${t.lead} · ${t.members} موظفين</small></div><span class="pill ${t.sla>=95?'ok':t.sla>=90?'wip':'hi'}">${t.sla}% ضمن المدة</span></div>
+    <div class="ln"><span>تذاكر مفتوحة</span><b class="num">${t.open}</b></div><div class="bar"><i style="width:${Math.min(100,t.open*7)}%;background:${t.open>10?'#F2B33D':'var(--mint)'}"></i></div></div>`).join('')}</section>`;
+}
+function reportsHtml(){
+  const bars=[['السبت',18,7],['الأحد',22,9],['الاثنين',25,12],['الثلاثاء',21,11],['الأربعاء',27,15],['الخميس',19,10],['اليوم',14,8]];
+  return `<section class="kpis">
+    <div class="card kpi dk"><div class="l">متوسط زمن الحل</div><div class="v num">1.8 <small>يوم</small></div><div class="s">▼ من 3.4 يوم قبل صدى</div></div>
+    <div class="card kpi"><div class="l">وصلت عبر صدى</div><div class="v num">48%</div><div class="bar"><i style="width:48%"></i></div></div>
+    <div class="card kpi"><div class="l">اتصالات أقل بالعميل</div><div class="v num">62%</div><div class="s">لاستكمال المعلومات</div></div>
+    <div class="card kpi"><div class="l">شكاوى تصعّدت للهيئة</div><div class="v num">3</div><div class="s up">▼ 41% عن الشهر الماضي</div></div>
+  </section>
+  <section class="card"><div class="card-hd"><h2>التذاكر اليومية · آخر 7 أيام</h2><span class="sub" style="margin:0;display:flex;gap:12px;align-items:center"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#D3EDE0"></i> كل القنوات</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--ink)"></i> عبر صدى</span></span></div>
+    <div class="chart">${bars.map(b=>`<div class="c" style="flex-direction:row;align-items:flex-end;gap:4px"><i style="height:${b[1]/27*100}%"></i><i style="height:${b[2]/27*100}%;background:var(--ink)"></i></div>`).join('')}</div>
+    <div class="chart-x">${bars.map(b=>`<span>${b[0]}</span>`).join('')}</div>
+    <div class="hint">أرقام افتراضية للعرض</div></section>`;
+}
+function resolve(){
+  S.note='تم تفعيل الباقة بعد تحديث ملف الشريحة. أعد تشغيل الجوال.';S.resolved=true;stopClock();
+  log('ريم · اتصالات المدى','أغلقت التذكرة: '+S.note);log('صدى','حدّث الحالة في باقاتي وأرسل إشعار للعميل');
+  render();toast(`${ic('check',18,'#3DDC84')} الحل رجع لباقاتي وللعميل تلقائيًا`);
+  if(innerWidth>=1280)setPv(true);
+  setTimeout(()=>{renderCard();ptoast('خدمة العملاء · انحلت شكواك',S.note);msg('انحلت شكواك. هل اشتغلت الباقة عندك؟','bot',300).then(()=>quick(['إيه اشتغلت، شكرًا']));tourUpdate();updateDots();
+    $('#dLeft').textContent=fmtLeft(S.slaLeft);setTimeout(()=>$('#done').hidden=false,2600)},1100);
+}
+
+/* ================= log page ================= */
+function renderLog(){
+  const steps=[
+    ['العميل اشتكى مرة وحدة','من تطبيق باقاتي المعتاد',S.complained],
+    ['صدى لخّص الحالة وحدد المسؤول','اتصالات المدى · فريق التفعيل',S.analyzed],
+    ['انتقلت بنقرة كتذكرة TMF621','بموافقة العميل، والملخص فقط',S.transferred],
+    ['شركة الاتصالات استلمتها','ريم · فريق التفعيل',S.tAccepted],
+    ['انحلت ورجع الخبر للكل','المنصة والعميل بنفس اللحظة',S.resolved]];
+  const cur=steps.findIndex(s=>!s[2]);
+  $('#main').innerHTML=hd('مسار الحالة',S.complained?`الحالة <span class="en">${S.sadaId}</span> · رقم واحد بين الجهتين`:'كل حالة لها رقم واحد ومسار واضح بين الجهتين')+`
+  <section class="row">
+    <div class="card"><h2>المراحل</h2><div class="tl">${steps.map((s,i)=>`<div class="ts ${s[2]?'done':i===cur&&S.complained?'cur':''}"><div class="m"><span class="k">${s[2]?ic('check',14,'#fff'):''}</span>${i<steps.length-1?'<span class="lnn"></span>':''}</div><div class="t"><b>${s[0]}</b><small>${s[1]}</small></div></div>`).join('')}</div></div>
+    <div class="card"><div class="card-hd"><h2>سجل الأحداث</h2><span class="st pend">${events.length}</span></div>
+      <div class="logbox">${events.length?events.map(e=>`<div><span class="tm">${e.t}</span><span class="who">${e.who}</span><span>${e.txt}</span></div>`).join(''):'<span class="empty2">ما فيه أحداث للحين. ابدأ من معاينة العميل.</span>'}</div></div>
+  </section>
+  <section class="card"><div class="card-hd"><div><h2>التذكرة كما وصلت لنظام شركة الاتصالات</h2><p class="sub">معيار <span class="en">TM Forum TMF621 · Trouble Ticket</span></p></div>${S.transferred?'<span class="st sada">مُرسلة</span>':'<span class="st pend">بانتظار التحويل</span>'}</div>
+    <pre class="code">${S.transferred?ticketJson():'<span style="color:#8FC7AE">// التذكرة تطلع هنا بعد ما تتحوّل الحالة من المنصة</span>'}</pre></section>`;
+  bindHd();fillIcons($('#main'));
+}
+function ticketJson(){
+  const o={"@type":"TroubleTicket","id":S.telId,"externalId":S.sadaId,"name":"باقة 5G لم تتفعّل بعد الشراء","ticketType":"activation","severity":"high","priority":"high",
+    "status":S.resolved?"resolved":S.tAccepted?"inProgress":"acknowledged",
+    "description":"العميل اشترى باقة 5G عبر منصة باقاتي، الدفع مكتمل، التفعيل معلّق لدى المشغّل. المنصة أعادت إرسال طلب التفعيل وفشل.",
+    "expectedResolutionDate":new Date((S.transferAt||Date.now())+5*864e5).toISOString().slice(0,10),"channel":{"name":"SADA"},
+    "relatedParty":[{"role":"originator","name":"باقاتي","id":"4821"},{"role":"owner","name":"فريق التفعيل"}],
+    "relatedEntity":[{"role":"order","id":"ORD-77310"}],
+    "note":[{"author":"SADA AI","text":"المطلوب: تفعيل الباقة من المشغّل. ما يحتاج التواصل مع العميل."}],
+    "characteristic":[{"name":"customerConsent","value":true},{"name":"msisdn","value":"hashed:9f2c…a71"},{"name":"routingConfidence","value":0.92}]};
+  return JSON.stringify(o,null,2).replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>').replace(/: (true|false|[\d.]+)/g,': <span class="n">$1</span>');
+}
+
+/* ================= api page ================= */
+const CONN=[
+  {n:'باقاتي',d:'منصة باقات · Zendesk',c:'#5B3FD6',on:true,a:'1,284',b:'38 ث'},
+  {n:'عروضي',d:'منصة باقات · Freshdesk',c:'#E4572E',on:true,a:'412',b:'41 ث'},
+  {n:'اتصالات المدى',d:'مشغّل · TMF621',c:'#2F6FE4',on:true,a:'1,696',b:'99.9%'},
+  {n:'مشغّل «ب»',d:'مشغّل · TMF621',c:'#0B2B23',on:false,a:'—',b:'—'},
+];
+function renderApi(){
+  $('#main').innerHTML=hd('الربط والـ API','صدى يتكلم بلغة كل نظام، بدون أداة جديدة للطرفين')+`
+  <section class="card"><h2>خطوات الربط</h2><div class="row" style="margin-top:16px">
+    <div class="stp"><span class="n">1</span><div><b>اربط نظام المنصة</b><small>Zendesk أو Freshdesk أو Salesforce</small></div></div>
+    <div class="stp"><span class="n">2</span><div><b>اربط نظام المشغّل</b><small>بمعيار TMF621 المعتمد في القطاع</small></div></div>
+    <div class="stp"><span class="n">3</span><div><b>حدد قواعد المسؤولية</b><small>مين يمسك وش، وكم مدته</small></div></div></div></section>
+  <section class="card"><h2>الجهات المربوطة</h2><p class="sub">شغّل أو أوقف الربط لكل جهة</p>
+    <div class="ins-grid">${CONN.map((c,i)=>`<div class="ins ${c.on?'on':''}"><div class="ins-top"><div class="ins-id"><span class="tile" style="background:${c.c}">${i===3?'ب':c.n[0]}</span><div><b>${c.n}</b><small>${c.d}</small></div></div><button class="sw ${c.on?'on':''}" data-i="${i}" aria-label="تشغيل الربط"><span></span></button></div>
+      <div class="stats"><div><small>حالات هذا الشهر</small><b class="num">${c.on?c.a:'—'}</b></div><div><small>${i===2?'التوفر':'زمن التحويل'}</small><b class="num">${c.on?c.b:'—'}</b></div></div></div>`).join('')}</div></section>
+  <section class="card"><h2>نقاط الربط</h2><p class="sub">أهم الـ endpoints في صدى</p><div style="margin-top:10px">
+    ${[['p','POST','/cases','استقبال حالة من نظام المنصة'],['p','POST','/cases/{id}/analyze','تلخيص وتصنيف الحالة'],['p','POST','/cases/{id}/transfer','تحويلها لشركة الاتصالات كتذكرة TMF621'],['g','GET','/cases/{id}','الحالة الحين: المسؤول والمدة والمرحلة'],['p','POST','/webhooks/telecom','تحديثات التذكرة من شركة الاتصالات']].map(h=>`<div class="hook"><span class="mth ${h[0]}">${h[1]}</span><span class="e">${h[2]}</span><span class="d">${h[3]}</span></div>`).join('')}
+  </div><div class="hint">الاستضافة داخل المملكة (Google Cloud · الدمام)، ويُنقل الملخص فقط بموافقة العميل، وفق نظام حماية البيانات الشخصية.</div></section>`;
+  bindHd();
+  $$('.sw').forEach(b=>b.onclick=()=>{const c=CONN[+b.dataset.i];c.on=!c.on;render();toast(c.on?`تم تشغيل الربط مع ${c.n}`:`تم إيقاف الربط مع ${c.n}`)});
+}
+
+/* ================= customer phone ================= */
+const chat=$('#chat');
+function msg(t,who='bot',delay=0){return new Promise(r=>setTimeout(()=>{const d=document.createElement('div');d.className='msg '+who;d.innerHTML=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;r()},delay))}
+function quick(opts,pulse){const q=$('#quick');q.innerHTML='';opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;if(pulse&&i===0)b.className='hint-pulse';b.onclick=()=>custSend(o);q.appendChild(b)})}
+function initPhone(){chat.innerHTML='<div class="day">اليوم</div>';quick(['اشتريت باقة 5G أمس، وللحين ما تفعّلت!','عندي مشكلة في الفاتورة','أبي أغيّر باقتي'],true)}
+async function custSend(t){
+  t=(t||$('#cin').value).trim();if(!t)return;$('#cin').value='';$('#quick').innerHTML='';
+  if(t.startsWith('اشتريت باقة 5G أمس')){await msg('اشتريت باقة 5G أمس','me');await msg('وللحين ما تفعّلت!','me',450)}else await msg(t,'me');
+  if(!S.complained){
+    S.complained=true;S.complainAt=now();
+    await msg('حيّاك، وصلتنا شكواك وبنتابعها لك','bot',700);
+    await new Promise(r=>setTimeout(r,400));renderCard();
+    log('العميل','اشتكى مرة وحدة من تطبيق باقاتي');
+    platCases=[{id:'4821',who:'محمد العتيبي',ch:'chat',line:'باقة 5G ما تفعّلت بعد الشراء',isMain:true},...OTHER_PLAT];
+    toast(`${ic('inbox',18,'#3DDC84')} وصلت حالة جديدة لصندوق <b>باقاتي</b>`);
+    updateDots();tourUpdate();if(page==='overview'||page==='plat')render();
+  }else if(S.resolved){await msg('العفو، يسعدنا.','bot',600)}
+  else{await msg('وصلت ملاحظتك وانضافت لنفس الشكوى.','bot',600);log('العميل','أضاف ملاحظة على نفس الشكوى، بدون بلاغ جديد')}
+}
+function renderCard(){
+  let c=$('#ccard');if(!c){c=document.createElement('div');c.className='ccard';c.id='ccard';chat.appendChild(c)}
+  const days=Math.max(1,Math.ceil(S.slaLeft/1440)),when=days===1?'خلال يوم':days===2?'خلال يومين':`خلال ${days} أيام`;
+  const ok=`<span class="b">${ic('check',14,'#fff')}</span>`,cur='<span class="b"></span>';
+  let rows;
+  if(S.resolved)rows=[['done','وصلت لشركة الاتصالات'],['done','انحلت',S.note]];
+  else if(S.tAccepted)rows=[['done','وصلت لشركة الاتصالات'],['cur',`عند فريق التفعيل · ${when}`]];
+  else if(S.transferred)rows=[['done','وصلت لشركة الاتصالات'],['cur','بانتظار فريق التفعيل']];
+  else rows=[['done','وصلتنا شكواك'],['cur','نجهّزها لشركة الاتصالات']];
+  c.innerHTML=`<div class="t">وين وصلت شكواك؟</div>${rows.map(r=>`<div class="r ${r[0]}">${r[0]==='done'?ok:cur}<div>${r[1]}${r[2]?`<small>${r[2]}</small>`:''}</div></div>`).join('')}`;
+  chat.scrollTop=chat.scrollHeight;
+}
+let ptT;function ptoast(t,s){$('#ptT').textContent=t;$('#ptS').textContent=s;$('#ptoast').classList.add('show');clearTimeout(ptT);ptT=setTimeout(()=>$('#ptoast').classList.remove('show'),3600)}
+$('#csend').onclick=()=>custSend();$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')custSend()});
+
+/* ================= SLA clock (1s = 10 min) ================= */
+let clk=null;
+function startClock(){stopClock();clk=setInterval(()=>{S.slaLeft=Math.max(0,S.slaLeft-10);
+  if(S.slaLeft%120===0){if(page==='tel'&&S.telSel===S.telId)render();if(page==='plat'&&S.platSel==='4821')renderSada();if(S.tAccepted)renderCard()}},1000)}
+function stopClock(){if(clk)clearInterval(clk);clk=null}
+
+/* ================= tour ================= */
+const TOUR=[
+  {t:'اشتكِ من جوال العميل',s:'اختر الرد الجاهز في معاينة العميل',who:['c','العميل'],go:()=>{setPv(true)},done:()=>S.complained},
+  {t:'حلّل الحالة وحوّلها بنقرة',s:'من حالات المنصة: حلّل بصدى، ثم الموافقة والتحويل',who:['p','موظف المنصة'],go:()=>{S.platSel=S.platSel||'4821';go('plat')},done:()=>S.transferred},
+  {t:'استلم التذكرة عند شركة الاتصالات',s:'افتح التذكرة الجديدة واضغط استلمها',who:['t','شركة الاتصالات'],go:()=>{telTab='inbox';S.telSel=S.telId;go('tel')},done:()=>S.tAccepted},
+  {t:'أغلقها وشوف الخبر يرجع للعميل',s:'اضغط تم الحل، وراقب جوال العميل',who:['t','شركة الاتصالات'],go:()=>{telTab='inbox';S.telSel=S.telId;go('tel')},done:()=>S.resolved},
+];
+function tourUpdate(){
+  const n=TOUR.filter(x=>x.done()).length,next=TOUR.find(x=>!x.done());
+  $('#tourC').textContent=`${n}/4`;
+  $('#tourT').textContent=next?'التالي: '+next.t:'اكتملت الجولة · ابدأ من جديد';
+  const b=$('#tourBox');
+  b.innerHTML=`<h3>الجولة السريعة <button class="tour-close" id="tourX">إغلاق</button></h3><p>أربع خطوات توريك رحلة شكوى وحدة من أولها لين تنحل</p>
+  <ol>${TOUR.map((x,i)=>`<li class="${x.done()?'done':x===next?'next':''}"><button data-i="${i}"><span class="k">${x.done()?ic('check',13,'#fff'):i+1}</span><span><b style="font-weight:700">${x.t}</b><small>${x.s}</small></span><span class="who ${x.who[0]}">${x.who[1]}</span></button></li>`).join('')}</ol>`;
+  $('#tourX').onclick=e=>{e.stopPropagation();b.hidden=true};
+  $$('#tourBox li button').forEach(el=>el.onclick=()=>{const x=TOUR[+el.dataset.i];const prevDone=TOUR.slice(0,+el.dataset.i).every(y=>y.done());if(!prevDone&&!x.done()){toast('كمّل الخطوة اللي قبلها أول');return}x.go();b.hidden=true});
+}
+$('#tourPill').onclick=()=>{const next=TOUR.find(x=>!x.done());if(!next){reset();return}if($('#tourBox').hidden){$('#tourBox').hidden=false}else{next.go();$('#tourBox').hidden=true}};
+document.addEventListener('click',e=>{if(!e.target.closest('#tour'))$('#tourBox').hidden=true});
+
+/* ================= reset ================= */
+function reset(){
+  stopClock();S=fresh();events=[];platCases=[];telCases=MOCK_TEL.map(t=>({...t}));telTab='inbox';telFilter='all';CONN.forEach((c,i)=>c.on=i<3);
+  $('#done').hidden=true;initPhone();log('النظام','العرض جاهز · كل البيانات افتراضية');
+  setPv(innerWidth>=1280);go('overview');tourUpdate();$('#tourBox').hidden=true;
+}
+$('#again').onclick=reset;$('#doneClose').onclick=()=>$('#done').hidden=true;
+fillIcons();reset();
+</script>
+</body>
+</html>
